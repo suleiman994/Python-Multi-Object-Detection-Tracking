@@ -1,0 +1,3 @@
+tracker,ground_truth_instances,predicted_track_instances,false_positives,false_negatives,identity_switches,fragmentations,mota,motp_mean_iou,simplified_id_precision,simplified_id_recall,simplified_id_f1,mean_center_error_px,p95_center_error_px,unique_track_ids_created,mean_active_tracks
+Greedy IoU,270,310,50,10,2,1,0.7703703703703704,0.7777086835607865,0.5774193548387097,0.662962962962963,0.6172413793103448,1.6084888642715238,3.2714339175553877,20,3.4444444444444446
+Kalman + Hungarian,270,309,42,3,0,0,0.8333333333333334,0.8362429734778845,0.8640776699029126,0.9888888888888889,0.9222797927461138,1.5338838546603502,3.00958334834261,5,3.433333333333333

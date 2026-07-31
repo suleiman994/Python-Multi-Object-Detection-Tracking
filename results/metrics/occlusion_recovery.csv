@@ -1,0 +1,2 @@
+object_id,occlusion_start,occlusion_end,track_id_before_occlusion,track_id_after_occlusion,identity_preserved,occluded_frames_with_valid_prediction,occluded_frame_count,prediction_coverage_during_occlusion
+2,40,51,2,2,True,12,12,1.0

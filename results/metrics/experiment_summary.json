@@ -1,0 +1,100 @@
+{
+  "series": "Computer Vision, Hardware and Sensor Fusion",
+  "phase": 6,
+  "topic": "Multi-object detection and tracking",
+  "sequence": {
+    "frame_count": 90,
+    "object_count": 3,
+    "occlusion_interval": [
+      40,
+      51
+    ]
+  },
+  "selected_detector_operating_point": {
+    "confidence_threshold": 0.65,
+    "true_positives": 241.0,
+    "false_positives": 0.0,
+    "false_negatives": 17.0,
+    "precision": 1.0,
+    "recall": 0.9341085271317829,
+    "f1": 0.965931863727455,
+    "mean_matched_iou": 0.7809769884941786
+  },
+  "greedy_iou_tracker": {
+    "tracker": "Greedy IoU",
+    "ground_truth_instances": 270,
+    "predicted_track_instances": 310,
+    "false_positives": 50,
+    "false_negatives": 10,
+    "identity_switches": 2,
+    "fragmentations": 1,
+    "mota": 0.7703703703703704,
+    "motp_mean_iou": 0.7777086835607865,
+    "simplified_id_precision": 0.5774193548387097,
+    "simplified_id_recall": 0.662962962962963,
+    "simplified_id_f1": 0.6172413793103448,
+    "mean_center_error_px": 1.6084888642715238,
+    "p95_center_error_px": 3.2714339175553877,
+    "unique_track_ids_created": 20,
+    "mean_active_tracks": 3.4444444444444446
+  },
+  "kalman_hungarian_tracker": {
+    "tracker": "Kalman + Hungarian",
+    "ground_truth_instances": 270,
+    "predicted_track_instances": 309,
+    "false_positives": 42,
+    "false_negatives": 3,
+    "identity_switches": 0,
+    "fragmentations": 0,
+    "mota": 0.8333333333333334,
+    "motp_mean_iou": 0.8362429734778845,
+    "simplified_id_precision": 0.8640776699029126,
+    "simplified_id_recall": 0.9888888888888889,
+    "simplified_id_f1": 0.9222797927461138,
+    "mean_center_error_px": 1.5338838546603502,
+    "p95_center_error_px": 3.00958334834261,
+    "unique_track_ids_created": 5,
+    "mean_active_tracks": 3.433333333333333
+  },
+  "occlusion_recovery": {
+    "object_id": 2,
+    "occlusion_start": 40,
+    "occlusion_end": 51,
+    "track_id_before_occlusion": 2,
+    "track_id_after_occlusion": 2,
+    "identity_preserved": true,
+    "occluded_frames_with_valid_prediction": 12,
+    "occluded_frame_count": 12,
+    "prediction_coverage_during_occlusion": 1.0
+  },
+  "runtime_benchmark": [
+    {
+      "tracker": "Greedy IoU",
+      "mean_sequence_latency_ms": 1.3732911999909447,
+      "p95_sequence_latency_ms": 1.4934061999952064,
+      "jitter_standard_deviation_ms": 0.07849441276885376,
+      "mean_frame_latency_ms": 0.015258791111010497,
+      "estimated_frames_per_second": 65535.991201715595
+    },
+    {
+      "tracker": "Kalman + Hungarian",
+      "mean_sequence_latency_ms": 43.479564600011145,
+      "p95_sequence_latency_ms": 43.663925200007725,
+      "jitter_standard_deviation_ms": 0.26916791491415565,
+      "mean_frame_latency_ms": 0.4831062733334572,
+      "estimated_frames_per_second": 2069.9379312546503
+    }
+  ],
+  "important_notes": [
+    "Detection creates per-frame boxes, while tracking assigns persistent identities through time.",
+    "A constant-velocity Kalman filter predicts object state during missed detections and short occlusions.",
+    "Hungarian assignment finds a globally optimal one-to-one association for the selected cost matrix.",
+    "Gating rejects physically implausible matches before assignment.",
+    "Track confirmation reduces false tracks, while maximum age controls persistence through missed detections.",
+    "Long persistence can recover occlusions but can also increase false positive predicted tracks.",
+    "Identity switches and fragmentations reveal errors not visible in box precision and recall.",
+    "MOTA combines false positives, false negatives, and identity switches; MOTP here is mean matched IoU.",
+    "The simplified ID F1 implementation is educational and is not a replacement for an official benchmark toolkit.",
+    "Real deployment must evaluate detector delay, synchronization, appearance changes, crowding, camera motion, latency, and target hardware."
+  ]
+}
